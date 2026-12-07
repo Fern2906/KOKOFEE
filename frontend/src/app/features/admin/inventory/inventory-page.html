@@ -10,7 +10,7 @@
         </button>
     </div>
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <app-stat-card title="Total Microlotes" [value]="totalProducts().toString()" [icon]="icons.Package" />
+        <app-stat-card title="Total de lotes" [value]="totalProducts().toString()" [icon]="icons.Package" />
         <app-stat-card title="Stock Total" [value]="totalStock().toString()" [icon]="icons.Package" />
         <app-stat-card title="Stock Bajo" [value]="lowStockCount().toString() + ' alertas'" [icon]="icons.Package" />
         <app-stat-card title="Sin Existencias" [value]="outOfStockCount().toString() + ' agotados'" [icon]="icons.Package" />
@@ -40,7 +40,7 @@
         </nb-select>
       </div>
     </div>
-    <app-data-table heading="Inventario de microlotes" [subtitle]="tableSubtitle()" [columns]="productColumns"
+    <app-data-table heading="Inventario de lotes" [subtitle]="tableSubtitle()" [columns]="productColumns"
         [rows]="pagedProducts()" [rowClass]="rowClass">
 
         <div table-actions class="flex items-center gap-3">
@@ -171,7 +171,7 @@
                 <app-input label="Puntuacion SCA" id="pf-sca" type="number" placeholder="87.5"
                     formControlName="scaScore" [required]="true" [isInvalid]="isFieldInvalid('scaScore')"
                     [isTouched]="isFieldTouched('scaScore')" errorMessage="Puntaje SCA valido requerido" />
-                <app-input label="Etiqueta (badge)" id="pf-badge" placeholder="Ej. Microlote Exclusivo"
+                <app-input label="Etiqueta (badge)" id="pf-badge" placeholder="Ej. Lote exclusivo"
                     formControlName="badge" />
             </div>
             <app-input label="URL de imagen" id="pf-image" placeholder="https://..." formControlName="imageUrl"

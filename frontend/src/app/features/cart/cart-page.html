@@ -19,7 +19,7 @@
                     </h1>
 
                     <p nbText size="md" weight="medium" measure="md">
-                        Revisa cantidades, confirma tus microlotes y prepara el pedido.
+                        Revisa cantidades, confirma tus lotes de selección y prepara el pedido.
                         Cada bolsa se tuesta a pedido para llegar en su punto óptimo de frescura.
                     </p>
                 </div>
@@ -35,7 +35,7 @@
             <!-- CARRITO VACÍO -->
             <div class="py-8">
                 <app-empty-state tone="yellow" [icon]="icons.ShoppingBag" title="Tu carrito está vacío"
-                    description="Todavía no has agregado ningún microlote. Explora la cosecha de la semana y encuentra tu próximo café favorito.">
+                    description="Todavía no has agregado ningún café. Explora la cosecha de la semana y encuentra tu próximo favorito.">
                     <a routerLink="/productos" nbButton tone="black" size="md" class="mt-1">
                         <lucide-icon [img]="icons.Sparkles" [size]="18" [strokeWidth]="3" />
                         <span>Explorar granos</span>
@@ -62,7 +62,7 @@
                                     </p>
                                     <p class="font-mono text-[11px] font-bold text-(--nb-foreground)/65">
                                         @if (cartService.freeShippingRemaining() > 0) {
-                                        Suma otro microlote y el envío corre por nuestra cuenta.
+                                        Suma otro café y el envío corre por nuestra cuenta.
                                         } @else {
                                         Tu pedido supera los ${{ cartService.shippingThreshold.toFixed(2) }}.
                                         }
@@ -250,7 +250,7 @@
 </div>
 
 @if (confirmClearOpen()) {
-<app-confirm-dialog title="¿Vaciar el carrito?" message="Se quitarán todos los microlotes de tu pedido. Esta acción no se puede deshacer."
+<app-confirm-dialog title="¿Vaciar el carrito?" message="Se quitarán todos los productos de tu pedido. Esta acción no se puede deshacer."
     confirmLabel="Sí, vaciar" cancelLabel="Mantener" (confirmed)="confirmClearCart()"
     (cancelled)="cancelClearCart()" />
 }

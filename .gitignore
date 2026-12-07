@@ -35,7 +35,7 @@ yarn-error.log
 .history/*
 .agents
 skills-lock.json
-
+.kiro
 # Angular / Nx
 .angular/
 .sass-cache/

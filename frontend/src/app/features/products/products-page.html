@@ -10,7 +10,7 @@
                 <div class="flex flex-col items-start gap-3">
                     <span nbChip tone="mint" radius="md" class="font-bold uppercase">
                         <span nbStatusDot state="live"></span>
-                        Catálogo · {{ catalogStats().total }} microlotes
+                        Catálogo · {{ catalogStats().total }} lotes de selección
                     </span>
 
                     <h1 nbDisplay size="lg" class="uppercase">
@@ -18,8 +18,8 @@
                     </h1>
 
                     <p nbText size="md" weight="medium" measure="md">
-                        Explora nuestra cosecha completa: microlotes trazables, tueste artesanal
-                        y notas de cata seleccionadas por Q-Graders. Filtra por proceso, origen o
+                        Explora nuestra cosecha completa: lotes de selección con tueste artesanal
+                        y notas de cata revisadas por catadores certificados. Filtra por proceso, origen o
                         nivel de tueste para encontrar tu próximo café.
                     </p>
                 </div>
@@ -32,7 +32,7 @@
                             {{ catalogStats().total }}
                         </span>
                         <span class="mt-1 font-mono text-[9px] font-black uppercase tracking-widest">
-                            Microlotes
+                            Lotes
                         </span>
                     </div>
 
@@ -52,7 +52,7 @@
                             {{ catalogStats().topScore }}
                         </span>
                         <span class="mt-1 font-mono text-[9px] font-black uppercase tracking-widest">
-                            SCA máx.
+                            Calidad máx.
                         </span>
                     </div>
                 </div>
@@ -84,7 +84,7 @@
                                 class="ml-1 px-1.5 py-0.5 font-mono text-[11px] font-black shadow-[2px_2px_0_0_var(--nb-shadow)]">
                                 {{ filteredProducts().length }}
                             </span>
-                            de {{ catalogStats().total }} microlotes
+                            de {{ catalogStats().total }} lotes de selección
                         </p>
 
                         <div class="flex items-center gap-2">
@@ -133,7 +133,7 @@
                     <app-product-grid [products]="filteredProducts()" (addToCart)="onAddToCart($event)" />
                     } @else {
                     <app-empty-state tone="yellow" [icon]="icons.Coffee" title="No encontramos ese café"
-                        description="Prueba con otro término de búsqueda o quita algunos filtros para ver más microlotes de la cosecha.">
+                        description="Prueba con otro término de búsqueda o quita algunos filtros para ver más lotes de selección.">
                         <button nbButton tone="black" size="md" type="button" (click)="clearFilters()">
                             <lucide-icon [img]="icons.Coffee" [size]="18" [strokeWidth]="3" />
                             <span>Ver todos los granos</span>

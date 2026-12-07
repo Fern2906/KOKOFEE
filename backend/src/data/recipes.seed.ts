@@ -2,7 +2,7 @@ import { RecipeDocument } from '../modules/recipes/recipe.model';
 
 export const recipesSeed: RecipeDocument[] = [
   {
-    title: 'V60 — Dulzura y Claridad Frutal',
+    title: 'V60 — Ligero, Frutal y Fácil de Hacer',
     method: 'V60',
     difficulty: 'Iniciación',
     timeDisplay: '3:00 min',
@@ -10,7 +10,7 @@ export const recipesSeed: RecipeDocument[] = [
     grindSize: 'Media-Fina',
     temperature: '93°C',
     description:
-      'Extracción en 3 vertidos controlados para potenciar acidez brillante, notas florales y cuerpo limpio sin astringencia.',
+      'Viertes el agua en tres partes para sacar lo mejor del grano: una taza clara, con notas de fruta y flores, sin amargor.',
     recommendedCoffee: 'Geisha Finca El Paraíso',
     imageUrl:
       'https://yourcoffeedude.com/cdn/shop/articles/vulcano_gif.gif?v=1665824212',
@@ -18,12 +18,12 @@ export const recipesSeed: RecipeDocument[] = [
     steps: [
       'Calienta el agua a 93°C y coloca el filtro en el V60, enjuágalo con agua caliente.',
       'Agrega 15g de café molido medio-fino y nivela la cama de café.',
-      'Vierte 30g de agua en espiral del centro hacia los bordes y espera 45s (bloom).',
+      'Vierte 30g de agua en espiral del centro hacia los bordes y espera 45 segundos para que el café libere sus gases.',
       'Realiza 2 vertidos más de 105g cada uno en espiral, manteniendo el nivel constante hasta completar 240g.',
     ],
   },
   {
-    title: 'Chemex — Perfil Sedoso y Cristalino',
+    title: 'Chemex — Suave, Limpio y Muy Aromático',
     method: 'Chemex',
     difficulty: 'Intermedio',
     timeDisplay: '4:30 min',
@@ -31,7 +31,7 @@ export const recipesSeed: RecipeDocument[] = [
     grindSize: 'Media-Gruesa',
     temperature: '94°C',
     description:
-      'Su filtro de triple capa atrapa todos los aceites y sedimentos, entregando una taza aromática, limpia y extraordinariamente suave.',
+      'El filtro grueso del Chemex retiene los aceites del café y el resultado es una taza muy limpia, suave y llena de aroma.',
     recommendedCoffee: 'Yirgacheffe Heirloom Natural',
     imageUrl:
       'https://i.pinimg.com/originals/2b/4b/e9/2b4be96bc38970073bbdf0f5b5ce5d5d.gif',
@@ -40,12 +40,12 @@ export const recipesSeed: RecipeDocument[] = [
       'Calienta el agua a 94°C y dobla el filtro Chemex colocando tres capas hacia el pico vertedor.',
       'Enjuaga el filtro con agua caliente y desecha el agua de precalentamiento.',
       'Agrega 30g de café molido medio-grueso y asiéntalo uniformemente.',
-      'Vierte 60g en espiral para el bloom y espera 45 segundos.',
+      'Vierte 60g de agua en espiral y espera 45 segundos para que el café repose antes del siguiente vertido.',
       'Continúa vertiendo en pulsos de 80-100g hasta alcanzar 450g en un tiempo total de 4:30 min.',
     ],
   },
   {
-    title: 'Aeropress Invertido — Máximo Cuerpo y Miel',
+    title: 'Aeropress Invertido — Intenso, Cremoso y Rápido',
     method: 'Aeropress',
     difficulty: 'Iniciación',
     timeDisplay: '2:15 min',
@@ -53,7 +53,7 @@ export const recipesSeed: RecipeDocument[] = [
     grindSize: 'Media',
     temperature: '89°C',
     description:
-      'Inmersión total al vacío para resaltar notas melosas, chocolate denso y una textura redonda y cremosa en boca.',
+      'El café se remoja completamente antes de presionarlo, lo que da una taza espesa, con sabor a chocolate y una textura cremosa.',
     recommendedCoffee: 'Bourbon Rosado Anaeróbico',
     imageUrl: 'https://giffiles.alphacoders.com/157/15747.gif',
     stepsCount: 4,

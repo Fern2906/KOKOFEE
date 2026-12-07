@@ -17,9 +17,9 @@ export const productsSeed: ProductDocument[] = [
       'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=800&auto=format&fit=crop',
     stock: 14,
     isFeatured: true,
-    badge: 'Microlote Exclusivo',
+    badge: 'Lote exclusivo',
     description:
-      'Cosecha seleccionada a mano. Acidez vivaz con postgusto dulce y persistente.',
+      'Cosechado a mano, grano por grano. Tiene una acidez brillante y un final dulce que se queda en el paladar.',
   },
   {
     name: 'Bourbon Rosado Anaerobico',
@@ -38,7 +38,7 @@ export const productsSeed: ProductDocument[] = [
     isFeatured: true,
     badge: 'Favorito Baristas',
     description:
-      'Fermentacion en cereza durante 72 horas bajo atmosfera controlada.',
+      'Fermenta en cereza durante 72 horas para desarrollar sus notas afrutadas y su dulzor natural.',
   },
   {
     name: 'Yirgacheffe Heirloom Natural',
@@ -56,7 +56,7 @@ export const productsSeed: ProductDocument[] = [
     stock: 9,
     isFeatured: true,
     badge: 'Cuna del Cafe',
-    description: 'Secado en camas africanas elevadas durante 24 dias.',
+    description: 'Se seca al sol durante 24 días en camas elevadas para concentrar todo su sabor frutal y chocolatoso.',
   },
   {
     name: 'Pacamara Honey Volcan Baru',
@@ -76,6 +76,6 @@ export const productsSeed: ProductDocument[] = [
     isFeatured: true,
     badge: 'Suelo Volcanico',
     description:
-      'Suelos ricos en ceniza volcanica que otorgan una dulzura acaramelada natural.',
+      'Crece en tierras volcánicas que le dan una dulzura natural, como de caramelo y fruta tropical.',
   },
 ];

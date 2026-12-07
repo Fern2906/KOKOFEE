@@ -22,7 +22,7 @@
                         <p nbText size="lg" measure="md">
                             Curamos cosechas de microfincas a más de 1,700 metros de altura.
                             Revelamos la acidez viva, el dulzor natural y los aromas florales
-                            únicos de cada variedad sin enmascarar su terroir.
+                            únicos de cada variedad, fiel a las características del origen.
                         </p>
 
                         <div nbCluster gap="sm">
@@ -41,8 +41,8 @@
                                 <div nbStack gap="xs" align="start">
                                     <lucide-icon [img]="icons.Award" [size]="22" [strokeWidth]="3" />
                                     <span nbText size="2xl" weight="black">88.5+</span>
-                                    <span nbText size="xs" weight="bold" transform="uppercase" tracking="wide">Puntos
-                                        SCA</span>
+                                    <span nbText size="xs" weight="bold" transform="uppercase" tracking="wide">Puntuación
+                                        de calidad</span>
                                 </div>
                             </div>
 
@@ -91,7 +91,7 @@
                                     [strokeWidth]="3" /></span>
                             <div>
                                 <p nbText weight="black" transform="uppercase">Tostaduría urbana</p>
-                                <p nbText size="xs" weight="medium">Curvas de tueste por micro-lote</p>
+                                <p nbText size="xs" weight="medium">Tueste artesanal por lote</p>
                             </div>
                         </div>
                     </div>
@@ -131,11 +131,11 @@
                 <span>•</span>
                 <span>Envíos Gratis a partir de $45</span>
                 <span>•</span>
-                <span>Perfilado de Cata por Q-Graders</span>
+                <span>Perfilado de Cata por catadores certificados</span>
                 <span>•</span>
                 <span>Molienda a Medida o Grano Entero</span>
                 <span>•</span>
-                <span>Empaque con Válvula Desgasificadora</span>
+                <span>Empaque especializado</span>
                 <span>•</span>
             </nb-marquee-item>
         </nb-marquee>
@@ -143,12 +143,12 @@
         <!-- Featured Products -->
         <section id="productos" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
             <app-section-header tone="mint" eyebrow="Cosechas exclusivas" title="Granos destacados de la semana"
-                description="Selección de microlotes calificados por encima de 87 puntos SCA. Disponibles hasta agotar existencias de cosecha."
+                description="Selección de lotes de selección calificados por encima de 87 puntos de calidad. Disponibles hasta agotar existencias de cosecha."
                 [count]="productService.featuredProducts().length">
                 <div headerActions class="flex flex-wrap items-center gap-2">
                     <span nbChip tone="white" radius="md" class="font-mono font-bold uppercase">
                         <lucide-icon [img]="icons.Package" [size]="16" [strokeWidth]="3" />
-                        {{ productService.featuredProducts().length }} microlotes disponibles
+                        {{ productService.featuredProducts().length }} lotes disponibles
                     </span>
                     <a routerLink="/productos" nbButton tone="black" size="sm" class="justify-center">
                         <span>Ver catálogo completo</span>
@@ -189,7 +189,7 @@
 
                             <div nbMediaFrame ratio="4/3" tone="yellow" border="strong" radius="lg" shadow="none">
                                 <img src="https://i.pinimg.com/originals/35/a5/4a/35a54aac8bbc0be5d3c609c88f010b79.gif"
-                                    alt="Manos seleccionando granos de café verde en beneficio húmedo"
+                                    alt="Manos seleccionando granos de café verde en proceso de lavado"
                                     class="h-full w-full object-cover" loading="lazy" />
                             </div>
                         </div>
@@ -226,8 +226,8 @@
                         <p nbText size="md" weight="medium" measure="md" class="manifesto-text">
                             En la industria tradicional, el café se tuesta de forma oscura para
                             homogeneizar granos viejos o defectuosos. En KOKOFEE hacemos exactamente
-                            lo opuesto: desarrollamos curvas de tueste por perfil térmico para
-                            preservar los azúcares naturales del mucílago y la acidez viva del
+                            lo opuesto: aplicamos un proceso de tueste artesanal para
+                            preservar los azúcares naturales de la pulpa del grano y la acidez viva del
                             grano de altura.
                         </p>
 
@@ -258,7 +258,7 @@
                                     <h3 nbText size="md" weight="black" transform="uppercase" class="m-0">Curva de
                                         tueste</h3>
                                     <p nbText size="xs" weight="medium" class="m-0">
-                                        Monitoreamos temperatura de grano y RoR segundo a segundo en cada microlote.
+                                        Controlamos el tueste de cada lote para sacar lo mejor del grano.
                                     </p>
                                 </div>
                             </div>
@@ -272,8 +272,7 @@
                                     <h3 nbText size="md" weight="black" transform="uppercase" class="m-0">Frescura
                                         absoluta</h3>
                                     <p nbText size="xs" weight="medium" class="m-0">
-                                        Empacado dentro de las 24 horas posteriores al reposo de tostado con válvula
-                                        unidireccional.
+                                        Empacado dentro de las 24 horas posteriores al reposo de tostado con empaque especializado.
                                     </p>
                                 </div>
                             </div>
