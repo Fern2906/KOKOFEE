@@ -433,6 +433,73 @@ type FormMode = 'create' | 'edit';
         </app-modal>
       }
 
+      <!-- RECIPE DETAIL MODAL -->
+      @if (showDetailModal()) {
+        @if (viewingRecipe(); as r) {
+          <app-modal
+            [title]="r.title"
+            tag="Detalle de Receta"
+            maxWidthClass="max-w-2xl"
+            (close)="closeDetailModal()"
+          >
+            <div class="space-y-5">
+
+              <!-- Image -->
+              <div class="rounded-xl overflow-hidden border-2 border-koko-espresso/30" style="max-height:220px">
+                <img [src]="r.imageUrl" [alt]="r.title" class="w-full object-cover" style="max-height:220px" />
+              </div>
+
+              <!-- Meta chips -->
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 text-[11px] font-mono font-bold border-2 border-koko-espresso rounded-lg bg-koko-cream">{{ r.method }}</span>
+                <span class="px-2.5 py-1 text-[11px] font-mono font-bold border-2 border-koko-espresso rounded-lg bg-koko-cream">{{ r.difficulty }}</span>
+                <span class="px-2.5 py-1 text-[11px] font-mono font-bold border-2 border-koko-espresso rounded-lg bg-koko-cream">⏱ {{ r.timeDisplay }}</span>
+              </div>
+
+              <!-- Description -->
+              <p class="text-sm text-koko-espresso leading-relaxed">{{ r.description }}</p>
+
+              <!-- Specs grid -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                @for (spec of [
+                  { label: 'Ratio', value: r.ratio },
+                  { label: 'Molienda', value: r.grindSize },
+                  { label: 'Temperatura', value: r.temperature },
+                  { label: 'Café recomendado', value: r.recommendedCoffee }
+                ]; track spec.label) {
+                  <div class="bg-koko-cream/40 border-2 border-koko-espresso/20 rounded-xl p-3">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-koko-muted mb-1">{{ spec.label }}</p>
+                    <p class="text-xs font-bold text-koko-espresso">{{ spec.value }}</p>
+                  </div>
+                }
+              </div>
+
+              <!-- Steps -->
+              <div>
+                <p class="text-[11px] font-mono uppercase tracking-widest font-bold text-koko-caramel mb-3">Pasos de preparación</p>
+                <ol class="space-y-2">
+                  @for (step of r.steps; track $index) {
+                    <li class="flex items-start gap-3">
+                      <span class="shrink-0 w-6 h-6 rounded-full border-2 border-koko-espresso bg-koko-espresso text-koko-cream text-[10px] font-mono font-black flex items-center justify-center">{{ $index + 1 }}</span>
+                      <p class="text-sm text-koko-espresso leading-snug pt-0.5">{{ step }}</p>
+                    </li>
+                  }
+                </ol>
+              </div>
+            </div>
+
+            <div modal-footer class="flex justify-end gap-3">
+              <button nbButton tone="cream" size="sm" type="button" (click)="openEditModal(r)" class="font-mono text-xs font-bold">
+                Editar
+              </button>
+              <button nbButton tone="cream" size="sm" type="button" (click)="closeDetailModal()" class="font-mono text-xs font-bold">
+                Cerrar
+              </button>
+            </div>
+          </app-modal>
+        }
+      }
+
       <!-- CONFIRM DELETE -->
       @if (showConfirm()) {
         <app-confirm-dialog
@@ -645,15 +712,19 @@ export class RecipesAdminPage {
     };
 
     const editing = this.editingRecipe();
-    if (editing) {
-      this.recipeService.updateRecipe(editing.id, payload);
-      this.notify('Receta guardada correctamente.');
-    } else {
-      this.recipeService.addRecipe(payload);
-      this.notify('Receta creada correctamente.');
-    }
+    const action = editing
+      ? this.recipeService.updateRecipe(editing.id, payload)
+      : this.recipeService.addRecipe(payload);
 
-    this.closeModal();
+    action.then(
+      () => {
+        this.notify(editing ? 'Receta guardada correctamente.' : 'Receta creada correctamente.');
+        this.closeModal();
+      },
+      (err: Error) => {
+        this.formError.set(err.message ?? 'Ocurrió un error al guardar. Intenta de nuevo.');
+      }
+    );
   }
 
   // ── Delete ─────────────────────────────────────────────────────────────────
@@ -677,9 +748,18 @@ export class RecipesAdminPage {
     this.recipeToDelete.set(null);
   }
 
-  // ── View recipe (card output — optional) ──────────────────────────────────
-  onViewRecipe(_recipe: Recipe): void {
-    // Could open a detail modal in the future; no-op for now
+  // ── View recipe detail modal ──────────────────────────────────────────────
+  readonly showDetailModal  = signal(false);
+  readonly viewingRecipe    = signal<Recipe | null>(null);
+
+  onViewRecipe(recipe: Recipe): void {
+    this.viewingRecipe.set(recipe);
+    this.showDetailModal.set(true);
+  }
+
+  closeDetailModal(): void {
+    this.showDetailModal.set(false);
+    this.viewingRecipe.set(null);
   }
 
   // ── Toast ──────────────────────────────────────────────────────────────────

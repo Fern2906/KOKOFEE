@@ -30,6 +30,9 @@ export class AdminDashboardPage {
   readonly orderService = inject(OrderService);
   readonly productService = inject(ProductService);
 
+  constructor() {
+    this.orderService.loadOrders();
+  }
   protected readonly actionNotice = signal<string | null>(null);
 
   protected readonly icons = { ShoppingCart, Package, BookOpen, Star, Flame, Check, Zap, DollarSign, Clock, AlertTriangle };

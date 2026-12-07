@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Recipe } from '../models/recipe.model';
 
@@ -40,48 +41,53 @@ export class RecipeService {
     });
   }
 
-  addRecipe(data: Omit<Recipe, 'id'>): void {
+  addRecipe(data: Omit<Recipe, 'id'>): Promise<Recipe> {
     const tempId = `temp-${Date.now()}`;
     const optimistic: Recipe = { ...data, id: tempId };
-
     this.recipesSignal.update((list) => [...list, optimistic]);
 
-    this.http.post<Recipe>(this.apiUrl, data).subscribe({
-      next: (created) => {
+    return firstValueFrom(this.http.post<Recipe>(this.apiUrl, data)).then(
+      (created) => {
         this.recipesSignal.update((list) =>
           list.map((item) => (item.id === tempId ? created : item))
         );
+        return created;
       },
-      error: () => {
+      (err) => {
         this.recipesSignal.update((list) => list.filter((item) => item.id !== tempId));
-        this.error.set('No se pudo crear la receta.');
-      },
-    });
+        const zodErrors = err?.error?.errors?.map((e: any) => e.message).join('; ');
+        const msg = zodErrors ?? err?.error?.message ?? 'No se pudo crear la receta.';
+        this.error.set(msg);
+        throw new Error(msg);
+      }
+    );
   }
 
-  updateRecipe(id: string, data: Omit<Recipe, 'id'>): void {
+  updateRecipe(id: string, data: Omit<Recipe, 'id'>): Promise<Recipe> {
     const previous = this.recipesSignal().find((recipe) => recipe.id === id);
-    if (!previous) {
-      return;
-    }
+    if (!previous) return Promise.reject(new Error('Receta no encontrada'));
 
     this.recipesSignal.update((list) =>
       list.map((recipe) => (recipe.id === id ? { id, ...data } : recipe))
     );
 
-    this.http.patch<Recipe>(`${this.apiUrl}/${id}`, data).subscribe({
-      next: (updated) => {
+    return firstValueFrom(this.http.patch<Recipe>(`${this.apiUrl}/${id}`, data)).then(
+      (updated) => {
         this.recipesSignal.update((list) =>
           list.map((recipe) => (recipe.id === id ? updated : recipe))
         );
+        return updated;
       },
-      error: () => {
+      (err) => {
         this.recipesSignal.update((list) =>
           list.map((recipe) => (recipe.id === id ? previous : recipe))
         );
-        this.error.set('No se pudo actualizar la receta.');
-      },
-    });
+        const zodErrors = err?.error?.errors?.map((e: any) => e.message).join('; ');
+        const msg = zodErrors ?? err?.error?.message ?? 'No se pudo actualizar la receta.';
+        this.error.set(msg);
+        throw new Error(msg);
+      }
+    );
   }
 
   deleteRecipe(id: string): void {

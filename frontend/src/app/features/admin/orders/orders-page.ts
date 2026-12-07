@@ -360,6 +360,9 @@ const ALL_STATUSES: OrderStatus[] = ['Pendiente', 'Tostando', 'Enviado', 'Entreg
 export class AdminOrdersPage {
   private readonly orderService = inject(OrderService);
 
+  constructor() {
+    this.orderService.loadOrders();
+  }
   protected readonly icons = { Flame, Package, Check, Search, Ban, Info };
 
   readonly allStatuses = ALL_STATUSES;

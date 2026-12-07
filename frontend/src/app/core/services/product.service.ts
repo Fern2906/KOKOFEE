@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Product } from '../models/product.model';
 
@@ -48,48 +49,54 @@ export class ProductService {
     return this.productsSignal().find((product) => product.id === id);
   }
 
-  addProduct(product: Omit<Product, 'id'>): void {
+  addProduct(product: Omit<Product, 'id'>): Promise<Product> {
     const tempId = `temp-${Date.now()}`;
     const optimistic: Product = { ...product, id: tempId };
 
     this.productsSignal.update((list) => [...list, optimistic]);
 
-    this.http.post<Product>(this.apiUrl, product).subscribe({
-      next: (created) => {
+    return firstValueFrom(this.http.post<Product>(this.apiUrl, product)).then(
+      (created) => {
         this.productsSignal.update((list) =>
           list.map((item) => (item.id === tempId ? created : item))
         );
+        return created;
       },
-      error: () => {
+      (err) => {
         this.productsSignal.update((list) => list.filter((item) => item.id !== tempId));
-        this.error.set('No se pudo agregar el producto.');
-      },
-    });
+        const zodErrors = err?.error?.errors?.map((e: any) => e.message).join('; ');
+        const msg = zodErrors ?? err?.error?.message ?? 'No se pudo agregar el producto.';
+        this.error.set(msg);
+        throw new Error(msg);
+      }
+    );
   }
 
-  updateProduct(id: string, changes: Partial<Omit<Product, 'id'>>): void {
+  updateProduct(id: string, changes: Partial<Omit<Product, 'id'>>): Promise<Product> {
     const previous = this.getProductById(id);
-    if (!previous) {
-      return;
-    }
+    if (!previous) return Promise.reject(new Error('Producto no encontrado'));
 
     this.productsSignal.update((list) =>
       list.map((item) => (item.id === id ? { ...item, ...changes } : item))
     );
 
-    this.http.patch<Product>(`${this.apiUrl}/${id}`, changes).subscribe({
-      next: (updated) => {
+    return firstValueFrom(this.http.patch<Product>(`${this.apiUrl}/${id}`, changes)).then(
+      (updated) => {
         this.productsSignal.update((list) =>
           list.map((item) => (item.id === id ? updated : item))
         );
+        return updated;
       },
-      error: () => {
+      (err) => {
         this.productsSignal.update((list) =>
           list.map((item) => (item.id === id ? previous : item))
         );
-        this.error.set('No se pudo actualizar el producto.');
-      },
-    });
+        const zodErrors = err?.error?.errors?.map((e: any) => e.message).join('; ');
+        const msg = zodErrors ?? err?.error?.message ?? 'No se pudo actualizar el producto.';
+        this.error.set(msg);
+        throw new Error(msg);
+      }
+    );
   }
 
   deleteProduct(id: string): void {

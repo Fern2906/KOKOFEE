@@ -10,6 +10,7 @@ const createOrderSchema = z.object({
       z.object({
         productId: z.string().min(1),
         productName: z.string().min(1),
+        variety: z.string().optional().default(''),
         quantity: z.number().int().positive(),
         unitPrice: z.number().nonnegative(),
         weight: z.string().min(1),
@@ -19,13 +20,27 @@ const createOrderSchema = z.object({
   subtotal: z.number().nonnegative(),
   shippingCost: z.number().nonnegative(),
   total: z.number().nonnegative(),
+  customerName: z.string().optional().default(''),
+  customerEmail: z.string().optional().default(''),
+  shippingAddress: z.string().optional().default(''),
 });
+
+function generateOrderNumber(): string {
+  const ts = Date.now().toString(36).toUpperCase();
+  const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+  return `KF-${ts}-${rand}`;
+}
 
 export async function createOrder(req: Request, res: Response) {
   const data = createOrderSchema.parse(req.body);
 
   const order = await OrderModel.create({
     userId: new Types.ObjectId(req.user!.userId),
+    orderNumber: generateOrderNumber(),
+    customerName: data.customerName,
+    customerEmail: data.customerEmail,
+    shippingAddress: data.shippingAddress,
+    paymentStatus: 'Pendiente',
     items: data.items.map((item) => ({
       ...item,
       productId: new Types.ObjectId(item.productId),

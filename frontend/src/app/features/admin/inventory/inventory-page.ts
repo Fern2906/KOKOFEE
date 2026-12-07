@@ -117,7 +117,7 @@ export class InventoryPageComponent {
     { value: 'Lavado', label: 'Lavado' },
     { value: 'Natural', label: 'Natural' },
     { value: 'Honey', label: 'Honey' },
-    { value: 'Maceracion Carbonica', label: 'Maceración Carbónica' },
+    { value: 'Maceración Carbónica', label: 'Maceración Carbónica' },
   ];
 
   readonly roastOptions: SelectOption[] = [
@@ -163,9 +163,21 @@ export class InventoryPageComponent {
       description: raw.description as string, isFeatured: !!raw.isFeatured, isNew: !!raw.isNew,
     };
     const editing = this.editingProduct();
-    if (editing) { this.productService.updateProduct(editing.id, payload); this.notify(`"${payload.name}" actualizado.`); }
-    else { this.productService.addProduct(payload); this.notify(`"${payload.name}" agregado al inventario.`); }
-    this.isSaving.set(false); this.closeModal();
+    const action = editing
+      ? this.productService.updateProduct(editing.id, payload)
+      : this.productService.addProduct(payload);
+
+    action.then(
+      (saved) => {
+        this.isSaving.set(false);
+        this.notify(editing ? `"${saved.name}" actualizado.` : `"${saved.name}" agregado al inventario.`);
+        this.closeModal();
+      },
+      (err: Error) => {
+        this.isSaving.set(false);
+        this.formError.set(err.message ?? 'Ocurrió un error al guardar. Intenta de nuevo.');
+      }
+    );
   }
 
   requestDelete(p: Product): void { this.deletingProduct.set(p); this.showConfirm.set(true); }

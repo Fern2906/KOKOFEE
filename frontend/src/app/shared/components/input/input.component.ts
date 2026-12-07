@@ -91,7 +91,7 @@ export class InputComponent implements ControlValueAccessor {
   protected readonly disabled = signal<boolean>(false);
 
   readonly hasError = computed(
-    () => (this.isInvalid() && this.isTouched()) || (!!this.errorMessage() && this.isTouched())
+    () => this.isInvalid() && this.isTouched()
   );
 
   protected onChange: (val: string) => void = () => {};

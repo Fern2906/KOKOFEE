@@ -10,6 +10,7 @@ interface AuthResponse {
 }
 
 const TOKEN_KEY = 'koko_token';
+const USER_KEY = 'koko_user';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -56,6 +57,7 @@ export class AuthService {
 
   logout(): void {
     localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
     this.currentUserSignal.set(null);
   }
 
@@ -68,6 +70,7 @@ export class AuthService {
       // El backend devuelve 'admin' | 'user'; mapeamos 'user' → 'customer' para compatibilidad UI
       role: res.user.role === 'admin' ? 'admin' : 'customer',
     };
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
     this.currentUserSignal.set(user);
   }
 
@@ -79,7 +82,13 @@ export class AuthService {
       const payload = JSON.parse(atob(token.split('.')[1]));
       if (payload.exp * 1000 < Date.now()) {
         localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(USER_KEY);
         return null;
+      }
+      // Intentar recuperar el perfil completo (con email) guardado al hacer login
+      const stored = localStorage.getItem(USER_KEY);
+      if (stored) {
+        try { return JSON.parse(stored) as User; } catch { /* fall through */ }
       }
       return {
         id: payload.userId,
@@ -89,6 +98,7 @@ export class AuthService {
       };
     } catch {
       localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
       return null;
     }
   }

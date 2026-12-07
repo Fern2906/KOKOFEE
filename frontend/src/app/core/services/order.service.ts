@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { CartItem } from './cart.service';
 import { Order } from '../models/order.model';
+import { AuthService } from './auth.service';
 
 export interface PlacedOrder {
   id: string;
@@ -18,6 +19,7 @@ export interface PlacedOrder {
 @Injectable({ providedIn: 'root' })
 export class OrderService {
   private readonly http = inject(HttpClient);
+  private readonly auth = inject(AuthService);
   private readonly apiUrl = `${environment.apiUrl}/orders`;
 
   readonly loading = signal(false);
@@ -59,10 +61,13 @@ export class OrderService {
     this.loading.set(true);
     this.error.set(null);
 
+    const user = this.auth.currentUser();
+
     const payload = {
       items: items.map((i) => ({
         productId: i.product.id,
         productName: i.product.name,
+        variety: i.product.variety ?? '',
         quantity: i.quantity,
         unitPrice: i.product.price,
         weight: i.product.weight,
@@ -70,6 +75,9 @@ export class OrderService {
       subtotal,
       shippingCost,
       total,
+      customerName: user?.name ?? '',
+      customerEmail: user?.email ?? '',
+      shippingAddress: '',
     };
 
     try {
@@ -86,14 +94,17 @@ export class OrderService {
     }
   }
 
-  async updateOrderStatus(id: string, status: string): Promise<PlacedOrder> {
+  async updateOrderStatus(id: string, status: string): Promise<void> {
     this.loading.set(true);
     this.error.set(null);
     try {
-      const order = await firstValueFrom(
-        this.http.patch<PlacedOrder>(`${this.apiUrl}/${id}/status`, { status })
+      const updated = await firstValueFrom(
+        this.http.patch<Order>(`${this.apiUrl}/${id}/status`, { status })
       );
-      return order;
+      // Patch the in-memory signal so stats and table reflect the change immediately
+      this.orders.update((list) =>
+        list.map((o) => (o.id === id ? { ...o, ...updated } : o))
+      );
     } catch (err: any) {
       const msg = err?.error?.message ?? 'No se pudo actualizar el estado del pedido.';
       this.error.set(msg);

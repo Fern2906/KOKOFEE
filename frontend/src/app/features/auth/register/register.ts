@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { NbButton } from '@ng-brutalism/ui';
 import { InputComponent } from '../../../shared/components/input/input.component';
 import { PasswordInputComponent } from '../../../shared/components/password-input/password-input.component';
@@ -32,6 +32,7 @@ export class RegisterPage {
 
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
   protected readonly isLoading = signal(false);
   protected readonly isSuccess = signal(false);
@@ -145,6 +146,8 @@ export class RegisterPage {
 
       if (result.success && result.user) {
         this.isSuccess.set(true);
+        // Ya autenticado — redirigir a home tras breve pausa para mostrar confirmación
+        setTimeout(() => this.router.navigate(['/']), 2000);
       } else {
         this.generalError.set(result.error || 'No se pudo crear la cuenta. Intenta nuevamente.');
       }
