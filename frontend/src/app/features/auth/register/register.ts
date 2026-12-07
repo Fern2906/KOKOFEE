@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { NbButton } from '@ng-brutalism/ui';
+import { NbButton, NbCallout } from '@ng-brutalism/ui';
 import { InputComponent } from '../../../shared/components/input/input.component';
 import { PasswordInputComponent } from '../../../shared/components/password-input/password-input.component';
 import { AuthService } from '../../../core/services/auth.service';
@@ -19,6 +19,7 @@ import { LucideAngularModule, Mail, AlertTriangle, ArrowRight, Check } from 'luc
     ReactiveFormsModule,
     RouterLink,
     NbButton,
+    NbCallout,
     InputComponent,
     PasswordInputComponent,
     NavbarComponent,

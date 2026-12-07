@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { NbButton } from '@ng-brutalism/ui';
+import { NbButton, NbCallout } from '@ng-brutalism/ui';
 import { InputComponent } from '../../../shared/components/input/input.component';
 import { PasswordInputComponent } from '../../../shared/components/password-input/password-input.component';
 import { AuthService } from '../../../core/services/auth.service';
@@ -10,7 +10,7 @@ import { NavbarComponent } from '../../../layouts/public-layout/navbar/navbar';
 import { FooterComponent } from '../../../layouts/public-layout/footer/footer';
 import {
   LucideAngularModule,
-  Mail, Lock, AlertTriangle, ArrowRight, Settings, User,
+  Mail, Lock, AlertTriangle, ArrowRight,
 } from 'lucide-angular';
 
 @Component({
@@ -21,6 +21,7 @@ import {
     ReactiveFormsModule,
     RouterLink,
     NbButton,
+    NbCallout,
     InputComponent,
     PasswordInputComponent,
     NavbarComponent,
@@ -30,7 +31,7 @@ import {
   templateUrl: './login.html',
 })
 export class LoginPage {
-  readonly icons = { Mail, Lock, AlertTriangle, ArrowRight, Settings, User };
+  readonly icons = { Mail, Lock, AlertTriangle, ArrowRight };
 
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
@@ -87,19 +88,6 @@ export class LoginPage {
       return 'La contraseña debe tener al menos 6 caracteres.';
     }
     return '';
-  }
-
-  fillDemoCredentials(role: 'admin' | 'client'): void {
-    if (role === 'admin') {
-      this.emailControl.setValue('admin@kokofee.com');
-      this.passwordControl.setValue('admin1234');
-      this.rememberMeControl.setValue(true);
-    } else {
-      this.emailControl.setValue('cliente@kokofee.com');
-      this.passwordControl.setValue('cliente1234');
-      this.rememberMeControl.setValue(false);
-    }
-    this.generalError.set(null);
   }
 
   showForgotPasswordNotice(): void {

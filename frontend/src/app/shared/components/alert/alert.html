@@ -1,7 +1,7 @@
 <div nbCallout [tone]="tone()" [size]="size()" class="w-full max-w-lg m-2 animate-in fade-in slide-in-from-top-2 duration-200 fill-mode-forwards">
-  <span>{{ message() }}</span>
+  <span class="flex-1 normal-case">{{ message() }}</span>
   <hr nbSeparator orientation="vertical" />
-  <button nbButton size="sm" tone="danger" (click)="close()">
-    X
+  <button nbButton size="sm" tone="danger" (click)="close()" aria-label="Cerrar aviso">
+    <lucide-icon [img]="icons.X" [size]="14" [strokeWidth]="3" />
   </button>
 </div>

@@ -13,7 +13,7 @@ import { LucideAngularModule, Trash2 } from 'lucide-angular';
   imports: [CommonModule, NbButton, LucideAngularModule],
   template: `
     <div
-      class="fixed inset-0 z-[60] flex items-center justify-center p-4"
+      class="fixed inset-0 z-[210] flex items-center justify-center p-4"
       role="alertdialog"
       aria-modal="true"
       [attr.aria-labelledby]="'confirm-title'"

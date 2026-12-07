@@ -12,8 +12,8 @@ import {
   FormControl,
   Validators,
 } from '@angular/forms';
-import { NbButton, NbInput, NbLabel, NbSelect, NbSelectOption, NbSelectValue } from '@ng-brutalism/ui';
-import { LucideAngularModule, Search, Pencil, Trash2, Inbox, X, Clock } from 'lucide-angular';
+import { NbButton, NbCallout, NbLabel, NbSelect, NbSelectOption, NbSelectValue } from '@ng-brutalism/ui';
+import { LucideAngularModule, Search, Pencil, Trash2, Inbox, X, Clock, CircleCheck, AlertTriangle } from 'lucide-angular';
 
 import { RecipeService } from '../../../core/services/recipe.service';
 import { Recipe, RECIPE_METHODS, RECIPE_DIFFICULTIES } from '../../../core/models/recipe.model';
@@ -33,6 +33,7 @@ type FormMode = 'create' | 'edit';
     CommonModule,
     ReactiveFormsModule,
     NbButton,
+    NbCallout,
     NbLabel,
     NbSelect,
     NbSelectOption,
@@ -198,14 +199,18 @@ type FormMode = 'create' | 'edit';
       <!-- TOAST -->
       @if (toast()) {
         <div
-          class="fixed bottom-5 right-5 z-[70] px-4 py-3 bg-koko-espresso text-koko-cream border-2 border-koko-gold rounded-xl shadow-[3px_3px_0px_#C25E00] text-xs font-mono font-bold flex items-center gap-3 animate-in slide-in-from-bottom-3 duration-200"
+          class="fixed bottom-5 right-5 z-[220] w-[min(22rem,calc(100vw-2.5rem))] animate-in slide-in-from-bottom-3 duration-200"
           role="status"
           aria-live="polite"
         >
-          <span>{{ toast() }}</span>
-          <button (click)="toast.set(null)" class="text-koko-cream/60 hover:text-white flex items-center">
-            <lucide-icon [img]="icons.X" [size]="14" [strokeWidth]="3" />
-          </button>
+          <div nbCallout tone="success" size="sm" radius="md" shadow="hard" class="w-full">
+            <lucide-icon [img]="icons.CircleCheck" [size]="18" [strokeWidth]="3" class="shrink-0" />
+            <span class="flex-1 normal-case font-mono text-xs font-bold leading-snug">{{ toast() }}</span>
+            <button type="button" (click)="toast.set(null)" aria-label="Cerrar aviso"
+              class="shrink-0 grid place-items-center">
+              <lucide-icon [img]="icons.X" [size]="14" [strokeWidth]="3" />
+            </button>
+          </div>
         </div>
       }
 
@@ -409,8 +414,9 @@ type FormMode = 'create' | 'edit';
             </div>
 
             @if (formError()) {
-              <div class="p-3 bg-red-50 border-2 border-koko-danger rounded-lg text-xs font-bold text-koko-danger" role="alert">
-                {{ formError() }}
+              <div nbCallout tone="danger" size="sm" radius="md" class="w-full" role="alert">
+                <lucide-icon [img]="icons.AlertTriangle" [size]="16" [strokeWidth]="2.5" class="shrink-0" />
+                <span class="flex-1 normal-case text-xs font-bold leading-relaxed">{{ formError() }}</span>
               </div>
             }
           </form>
@@ -525,7 +531,7 @@ export class RecipesAdminPage {
   private readonly recipeService = inject(RecipeService);
   private readonly fb = inject(FormBuilder);
 
-  protected readonly icons = { Search, Pencil, Trash2, Inbox, X, Clock };
+  protected readonly icons = { Search, Pencil, Trash2, Inbox, X, Clock, CircleCheck, AlertTriangle };
 
   // ── UI state ──────────────────────────────────────────────────────────────
   readonly isLoading       = signal(false);

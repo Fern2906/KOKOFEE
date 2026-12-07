@@ -218,22 +218,28 @@
                         </button>
 
                         @if (orderSuccess()) {
-                        <div nbCallout tone="success" size="sm" radius="md" class="mt-4">
-                            <p class="font-mono text-[11px] font-black uppercase">¡Pedido recibido!</p>
-                            <p class="mt-1 text-xs font-medium leading-snug">
-                                Tu pedido fue enviado con éxito. Lo estamos preparando para ti.
-                            </p>
-                            <a routerLink="/mis-pedidos"
-                               class="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] font-black uppercase underline underline-offset-4">
-                                <lucide-icon [img]="icons.Receipt" [size]="14" [strokeWidth]="3" />
-                                Ver estado del pedido
-                            </a>
+                        <div nbCallout tone="success" size="sm" radius="md" class="mt-4 w-full" role="status">
+                            <lucide-icon [img]="icons.CircleCheck" [size]="20" [strokeWidth]="3" class="shrink-0" />
+                            <div class="flex-1 normal-case">
+                                <p class="font-mono text-[11px] font-black uppercase">¡Pedido recibido!</p>
+                                <p class="mt-1 text-xs font-medium leading-snug">
+                                    Tu pedido fue enviado con éxito. Lo estamos preparando para ti.
+                                </p>
+                                <a routerLink="/mis-pedidos"
+                                   class="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] font-black uppercase underline underline-offset-4">
+                                    <lucide-icon [img]="icons.Receipt" [size]="14" [strokeWidth]="3" />
+                                    Ver estado del pedido
+                                </a>
+                            </div>
                         </div>
                         }
                         @if (orderError()) {
-                        <div nbCallout tone="danger" size="sm" radius="md" class="mt-4">
-                            <p class="font-mono text-[11px] font-black uppercase">Error al procesar</p>
-                            <p class="mt-1 text-xs font-medium leading-snug">{{ orderError() }}</p>
+                        <div nbCallout tone="danger" size="sm" radius="md" class="mt-4 w-full" role="alert">
+                            <lucide-icon [img]="icons.AlertTriangle" [size]="20" [strokeWidth]="3" class="shrink-0" />
+                            <div class="flex-1 normal-case">
+                                <p class="font-mono text-[11px] font-black uppercase">Error al procesar</p>
+                                <p class="mt-1 text-xs font-medium leading-snug">{{ orderError() }}</p>
+                            </div>
                         </div>
                         }
 

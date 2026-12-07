@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
-import { NbBadge, NbButton, NbInput, NbLabel, NbSelect, NbSelectOption, NbSelectValue, NbInputGroup } from '@ng-brutalism/ui';
+import { NbBadge, NbButton, NbCallout, NbInput, NbLabel, NbSelect, NbSelectOption, NbSelectValue, NbInputGroup } from '@ng-brutalism/ui';
 import { DataTableComponent, DataTableCellDirective, TableColumn } from '../../../shared/components/data-table/data-table';
 import { ProductService } from '../../../core/services/product.service';
 import { Product } from '../../../core/models/product.model';
@@ -16,7 +16,7 @@ import { InputComponent } from '../../../shared/components/input/input.component
 import { SelectComponent, SelectOption } from '../../../shared/components/select/select.component';
 import { ModalComponent } from '../../../shared/components/modal/modal.component';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
-import { LucideAngularModule, Pencil, Trash2, ChevronLeft, ChevronRight, Search, Package } from 'lucide-angular';
+import { LucideAngularModule, Pencil, Trash2, ChevronLeft, ChevronRight, Search, Package, CircleCheck, AlertTriangle, X } from 'lucide-angular';
 type ProcessType = Product['process'];
 type RoastType = Product['roastLevel'];
 
@@ -29,6 +29,7 @@ type RoastType = Product['roastLevel'];
     ReactiveFormsModule,
     NbButton,
     NbBadge,
+    NbCallout,
     NbInput,
     NbLabel,
     DataTableComponent,
@@ -126,7 +127,7 @@ export class InventoryPageComponent {
     { value: 'Tueste Medio-Oscuro', label: 'Tueste Medio-Oscuro' },
   ];
 
-  protected readonly icons = { Pencil, Trash2, ChevronLeft, ChevronRight, Search, Package };
+  protected readonly icons = { Pencil, Trash2, ChevronLeft, ChevronRight, Search, Package, CircleCheck, AlertTriangle, X };
   isFieldInvalid(f: string): boolean { return !!this.productForm.get(f)?.invalid; }
   isFieldTouched(f: string): boolean { return !!this.productForm.get(f)?.touched; }
 

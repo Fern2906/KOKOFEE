@@ -13,7 +13,7 @@ import { LucideAngularModule, X } from 'lucide-angular';
   template: `
     <!-- Backdrop -->
     <div
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      class="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6"
       role="dialog"
       [attr.aria-modal]="true"
       [attr.aria-labelledby]="'modal-title-' + modalId()"

@@ -1,11 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { NbButton, NbChip, NbDisplay, NbStatusDot, NbSurface, NbText } from '@ng-brutalism/ui';
+import { NbButton, NbCallout, NbChip, NbDisplay, NbStatusDot, NbSurface, NbText } from '@ng-brutalism/ui';
 import {
   LucideAngularModule,
   Package, ShoppingBag, ArrowRight, ChevronDown, ChevronUp, RefreshCw,
-  Clock, Flame, Truck, CircleCheck, CircleX,
+  Clock, Flame, Truck, CircleCheck, CircleX, AlertTriangle,
 } from 'lucide-angular';
 
 import { NavbarComponent } from '../../layouts/public-layout/navbar/navbar';
@@ -31,6 +31,7 @@ const STATUS_ICON: Record<OrderStatus, typeof Clock> = {
     CommonModule,
     RouterLink,
     NbButton,
+    NbCallout,
     NbChip,
     NbDisplay,
     NbStatusDot,
@@ -122,8 +123,9 @@ const STATUS_ICON: Record<OrderStatus, typeof Clock> = {
 
         <!-- Error -->
         @if (errorMsg()) {
-          <div class="mb-6 p-4 bg-red-50 border-2 border-(--nb-danger) rounded-xl text-xs font-bold text-(--nb-danger)" role="alert">
-            {{ errorMsg() }}
+          <div nbCallout tone="danger" size="sm" radius="md" class="mb-6 w-full" role="alert">
+            <lucide-icon [img]="icons.AlertTriangle" [size]="16" [strokeWidth]="2.5" class="shrink-0" />
+            <span class="flex-1 normal-case text-xs font-bold leading-relaxed">{{ errorMsg() }}</span>
           </div>
         }
 
@@ -289,7 +291,7 @@ export class MyOrdersPage {
   private readonly orderService = inject(OrderService);
 
   readonly statusSteps = STATUS_STEPS;
-  readonly icons = { Package, ShoppingBag, ArrowRight, ChevronDown, ChevronUp, RefreshCw, Truck, CircleCheck };
+  readonly icons = { Package, ShoppingBag, ArrowRight, ChevronDown, ChevronUp, RefreshCw, Truck, CircleCheck, AlertTriangle };
 
   readonly orders = this.orderService.myOrders;
   readonly isLoading = this.orderService.myOrdersLoading;

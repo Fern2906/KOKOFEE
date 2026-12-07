@@ -1,9 +1,10 @@
 import { Component, input, OnDestroy, OnInit, output } from '@angular/core';
-import { NbTone, NbCallout, NbSeparator, NbCalloutSize } from '@ng-brutalism/ui';
+import { NbTone, NbCallout, NbSeparator, NbCalloutSize, NbButton } from '@ng-brutalism/ui';
+import { LucideAngularModule, X } from 'lucide-angular';
 
 @Component({
   selector: 'app-alert',
-  imports: [NbCallout, NbSeparator],
+  imports: [NbCallout, NbSeparator, NbButton, LucideAngularModule],
   templateUrl: './alert.html',
 })
 export class Alert implements OnInit, OnDestroy {
@@ -14,6 +15,8 @@ export class Alert implements OnInit, OnDestroy {
   readonly message = input<string | null>(null);
   readonly tone = input<NbTone>('primary');
   readonly size = input<NbCalloutSize>('md');
+
+  readonly icons = { X };
 
   readonly closed = output<void>();
 

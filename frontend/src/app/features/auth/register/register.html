@@ -69,13 +69,17 @@
 
                 @if (generalError()) {
                   <div
-                    class="p-3.5 rounded-lg border-2 border-koko-danger bg-red-50 text-koko-danger flex items-start gap-3 shadow-[2px_2px_0px_#D90429] animate-in fade-in slide-in-from-top-1 duration-200"
+                    class="w-full"
+                    nbCallout
+                    tone="danger"
+                    size="sm"
+                    radius="md"
                     role="alert"
                   >
                     <lucide-icon [img]="icons.AlertTriangle" [size]="16" [strokeWidth]="2.5" class="shrink-0" />
-                    <div class="text-xs font-bold leading-relaxed">
+                    <span class="flex-1 normal-case text-xs font-bold leading-relaxed">
                       {{ generalError() }}
-                    </div>
+                    </span>
                   </div>
                 }
 

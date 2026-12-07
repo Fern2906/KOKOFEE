@@ -35,13 +35,17 @@
 
               @if (generalError()) {
                 <div
-                  class="p-3.5 rounded-lg border-2 border-koko-danger bg-red-50 text-koko-danger flex items-start gap-3 shadow-[2px_2px_0px_#D90429] animate-in fade-in slide-in-from-top-1 duration-200"
+                  class="w-full"
+                  nbCallout
+                  tone="danger"
+                  size="sm"
+                  radius="md"
                   role="alert"
                 >
                   <lucide-icon [img]="icons.AlertTriangle" [size]="16" [strokeWidth]="2.5" class="shrink-0" />
-                  <div class="text-xs font-bold leading-relaxed">
+                  <span class="flex-1 normal-case text-xs font-bold leading-relaxed">
                     {{ generalError() }}
-                  </div>
+                  </span>
                 </div>
               }
 
@@ -113,38 +117,6 @@
                   </button>
                 </div>
               </form>
-
-              <!-- Quick Demo Access Helper Box -->
-              <div class="p-3 bg-koko-cream/60 rounded-xl border border-koko-border-subtle text-xs space-y-2 font-mono">
-                <div class="text-[11px] font-bold text-koko-muted uppercase tracking-wider flex items-center justify-between">
-                  <span>Acceso Rápido para Pruebas:</span>
-                  <span class="text-[10px] text-koko-caramel">Click para autocompletar</span>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    (click)="fillDemoCredentials('admin')"
-                    class="p-1.5 bg-white border border-koko-espresso rounded text-left hover:bg-koko-crema transition-colors text-[11px]"
-                  >
-                    <span class="font-bold flex items-center gap-1.5 text-koko-espresso">
-                      <lucide-icon [img]="icons.Settings" [size]="13" [strokeWidth]="2.5" />
-                      Admin
-                    </span>
-                    <span class="text-koko-muted text-[10px]">admin&#64;kokofee.com</span>
-                  </button>
-                  <button
-                    type="button"
-                    (click)="fillDemoCredentials('client')"
-                    class="p-1.5 bg-white border border-koko-espresso rounded text-left hover:bg-koko-crema transition-colors text-[11px]"
-                  >
-                    <span class="font-bold flex items-center gap-1.5 text-koko-espresso">
-                      <lucide-icon [img]="icons.User" [size]="13" [strokeWidth]="2.5" />
-                      Cliente
-                    </span>
-                    <span class="text-koko-muted text-[10px]">cliente&#64;kokofee.com</span>
-                  </button>
-                </div>
-              </div>
 
               <!-- Sign Up Link -->
               <div class="pt-4 border-t border-koko-espresso/10 text-center text-xs text-koko-coffee/80">

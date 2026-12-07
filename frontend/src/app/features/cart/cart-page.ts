@@ -7,7 +7,7 @@ import {
 import {
   LucideAngularModule,
   ArrowLeft, ArrowRight, CreditCard, Leaf, Receipt,
-  ShieldCheck, ShoppingBag, Sparkles, Trash2, Truck,
+  ShieldCheck, ShoppingBag, Sparkles, Trash2, Truck, CircleCheck, AlertTriangle,
 } from 'lucide-angular';
 
 import { NavbarComponent } from '../../layouts/public-layout/navbar/navbar';
@@ -42,7 +42,7 @@ export class CartPageComponent {
 
   readonly icons = {
     ArrowLeft, ArrowRight, CreditCard, Leaf, Receipt,
-    ShieldCheck, ShoppingBag, Sparkles, Trash2, Truck,
+    ShieldCheck, ShoppingBag, Sparkles, Trash2, Truck, CircleCheck, AlertTriangle,
   };
 
   readonly isCheckingOut = this.orderService.loading;
