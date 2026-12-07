@@ -7,7 +7,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { NbBadge, NbButton } from '@ng-brutalism/ui';
 import type { NbToneToken } from '@ng-brutalism/ui';
-import { LucideAngularModule, Flame, Package, Check, Search, Ban, Info } from 'lucide-angular';
+import { LucideAngularModule, Flame, Package, Check, Search, Ban, Info, ChevronLeft, ChevronRight } from 'lucide-angular';
 
 import { OrderService } from '../../../core/services/order.service';
 import { Order, OrderStatus } from '../../../core/models/order.model';
@@ -185,8 +185,12 @@ const ALL_STATUSES: OrderStatus[] = ['Pendiente', 'Tostando', 'Enviado', 'Entreg
         <div table-footer class="p-3 border-t-4 border-(--nb-border) bg-(--nb-hot) flex flex-wrap items-center justify-between gap-3 text-xs font-mono font-bold">
           <span>Página {{ currentPage() + 1 }} de {{ totalPages() }}</span>
           <div class="flex gap-2">
-            <button nbButton tone="white" size="sm" type="button" [disabled]="currentPage() === 0" (click)="prevPage()">← Anterior</button>
-            <button nbButton tone="white" size="sm" type="button" [disabled]="currentPage() >= totalPages() - 1" (click)="nextPage()">Siguiente →</button>
+            <button nbButton tone="white" size="sm" type="button" [disabled]="currentPage() === 0" (click)="prevPage()">
+              <lucide-icon [img]="icons.ChevronLeft" [size]="14" [strokeWidth]="2.5" /> Anterior
+            </button>
+            <button nbButton tone="white" size="sm" type="button" [disabled]="currentPage() >= totalPages() - 1" (click)="nextPage()">
+              Siguiente <lucide-icon [img]="icons.ChevronRight" [size]="14" [strokeWidth]="2.5" />
+            </button>
           </div>
         </div>
       </app-data-table>
@@ -363,7 +367,7 @@ export class AdminOrdersPage {
   constructor() {
     this.orderService.loadOrders();
   }
-  protected readonly icons = { Flame, Package, Check, Search, Ban, Info };
+  protected readonly icons = { Flame, Package, Check, Search, Ban, Info, ChevronLeft, ChevronRight };
 
   readonly allStatuses = ALL_STATUSES;
 

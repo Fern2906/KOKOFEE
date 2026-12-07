@@ -223,6 +223,11 @@
                             <p class="mt-1 text-xs font-medium leading-snug">
                                 Tu pedido fue enviado con éxito. Lo estamos preparando para ti.
                             </p>
+                            <a routerLink="/mis-pedidos"
+                               class="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] font-black uppercase underline underline-offset-4">
+                                <lucide-icon [img]="icons.Receipt" [size]="14" [strokeWidth]="3" />
+                                Ver estado del pedido
+                            </a>
                         </div>
                         }
                         @if (orderError()) {

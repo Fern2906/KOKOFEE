@@ -1,5 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { LucideAngularModule, X } from 'lucide-angular';
 
 /**
  * Reusable slide-over / centered modal shell.
@@ -8,7 +9,7 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-modal',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, LucideAngularModule],
   template: `
     <!-- Backdrop -->
     <div
@@ -49,7 +50,7 @@ import { CommonModule } from '@angular/common';
             class="shrink-0 mt-0.5 w-8 h-8 rounded-lg border-2 border-koko-espresso bg-koko-cream text-koko-espresso font-bold hover:bg-koko-espresso hover:text-koko-cream transition-colors flex items-center justify-center text-base"
             aria-label="Cerrar"
           >
-            ✕
+            <lucide-icon [img]="icons.X" [size]="16" [strokeWidth]="2.5" />
           </button>
         </div>
 
@@ -78,4 +79,6 @@ export class ModalComponent {
   readonly modalId     = input<string>(Math.random().toString(36).substring(2, 8));
 
   readonly close = output<void>();
+
+  protected readonly icons = { X };
 }

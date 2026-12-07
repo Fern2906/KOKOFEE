@@ -10,7 +10,6 @@ import {
   X,
   Coffee,
   BookOpen,
-  Sprout,
   Star,
   Settings,
   LayoutDashboard,
@@ -19,6 +18,7 @@ import {
   LogOut,
   Store,
   ShieldCheck,
+  Receipt,
 } from 'lucide-angular';
 import { CartService } from '../../../core/services/cart.service';
 import { AuthService } from '../../../core/services/auth.service';
@@ -89,6 +89,9 @@ export class NavbarComponent {
     { label: 'Recetas', route: '/admin/recetas', icon: BookOpen },
   ];
 
+  readonly isAuthenticated = computed(() => this.authService.isAuthenticated());
+  readonly isRegularUser = computed(() => this.authService.isAuthenticated() && !this.isUserAdmin());
+
   readonly icons = {
     ShoppingCart,
     User: UserIcon,
@@ -96,13 +99,13 @@ export class NavbarComponent {
     X,
     Coffee,
     BookOpen,
-    Sprout,
     Star,
     Settings,
     LogOut,
     Store,
     ShieldCheck,
-    LayoutDashboard
+    LayoutDashboard,
+    Receipt,
   };
 
   toggleMobileMenu() { this.mobileMenuOpen.update(v => !v); }

@@ -2,7 +2,7 @@ import { Component, computed, forwardRef, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { NbInput, NbLabel, NbInputGroup, NbInputPrefix, NbInputSuffix } from '@ng-brutalism/ui';
-import { LucideAngularModule, LucideIconData } from 'lucide-angular';
+import { LucideAngularModule, LucideIconData, AlertTriangle } from 'lucide-angular';
 
 @Component({
   selector: 'app-input',
@@ -60,7 +60,7 @@ import { LucideAngularModule, LucideIconData } from 'lucide-angular';
 
       @if (hasError()) {
         <p [id]="id() + '-error'" class="text-xs font-bold text-red-500 flex items-center gap-1 mt-0.5 animate-in fade-in duration-150" role="alert">
-          <span>⚠</span>
+          <lucide-icon [img]="icons.AlertTriangle" [size]="14" [strokeWidth]="2.5" />
           <span>{{ errorMessage() }}</span>
         </p>
       } @else if (hint()) {
@@ -89,6 +89,8 @@ export class InputComponent implements ControlValueAccessor {
 
   protected readonly value = signal<string>('');
   protected readonly disabled = signal<boolean>(false);
+
+  protected readonly icons = { AlertTriangle };
 
   readonly hasError = computed(
     () => this.isInvalid() && this.isTouched()

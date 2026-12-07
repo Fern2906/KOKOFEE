@@ -9,7 +9,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { passwordMatchValidator, strongPasswordValidator } from '../../../core/validators/auth.validators';
 import { NavbarComponent } from '../../../layouts/public-layout/navbar/navbar';
 import { FooterComponent } from '../../../layouts/public-layout/footer/footer';
-import { LucideAngularModule, Mail } from 'lucide-angular';
+import { LucideAngularModule, Mail, AlertTriangle, ArrowRight, Check } from 'lucide-angular';
 
 @Component({
   selector: 'app-register-page',
@@ -28,7 +28,7 @@ import { LucideAngularModule, Mail } from 'lucide-angular';
   templateUrl: './register.html',
 })
 export class RegisterPage {
-  readonly icons = { Mail };
+  readonly icons = { Mail, AlertTriangle, ArrowRight, Check };
 
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);

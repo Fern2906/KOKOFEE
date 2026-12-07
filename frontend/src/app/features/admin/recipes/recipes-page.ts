@@ -13,7 +13,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { NbButton, NbInput, NbLabel, NbSelect, NbSelectOption, NbSelectValue } from '@ng-brutalism/ui';
-import { LucideAngularModule, Search, Pencil, Trash2, Inbox, X } from 'lucide-angular';
+import { LucideAngularModule, Search, Pencil, Trash2, Inbox, X, Clock } from 'lucide-angular';
 
 import { RecipeService } from '../../../core/services/recipe.service';
 import { Recipe, RECIPE_METHODS, RECIPE_DIFFICULTIES } from '../../../core/models/recipe.model';
@@ -453,7 +453,7 @@ type FormMode = 'create' | 'edit';
               <div class="flex flex-wrap gap-2">
                 <span class="px-2.5 py-1 text-[11px] font-mono font-bold border-2 border-koko-espresso rounded-lg bg-koko-cream">{{ r.method }}</span>
                 <span class="px-2.5 py-1 text-[11px] font-mono font-bold border-2 border-koko-espresso rounded-lg bg-koko-cream">{{ r.difficulty }}</span>
-                <span class="px-2.5 py-1 text-[11px] font-mono font-bold border-2 border-koko-espresso rounded-lg bg-koko-cream">⏱ {{ r.timeDisplay }}</span>
+                <span class="px-2.5 py-1 text-[11px] font-mono font-bold border-2 border-koko-espresso rounded-lg bg-koko-cream inline-flex items-center gap-1"><lucide-icon [img]="icons.Clock" [size]="12" [strokeWidth]="2.5" /> {{ r.timeDisplay }}</span>
               </div>
 
               <!-- Description -->
@@ -525,7 +525,7 @@ export class RecipesAdminPage {
   private readonly recipeService = inject(RecipeService);
   private readonly fb = inject(FormBuilder);
 
-  protected readonly icons = { Search, Pencil, Trash2, Inbox, X };
+  protected readonly icons = { Search, Pencil, Trash2, Inbox, X, Clock };
 
   // ── UI state ──────────────────────────────────────────────────────────────
   readonly isLoading       = signal(false);

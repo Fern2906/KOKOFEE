@@ -1,6 +1,7 @@
 ﻿import { Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NbButton } from '@ng-brutalism/ui';
+import { LucideAngularModule, Trash2 } from 'lucide-angular';
 
 /**
  * Reusable confirmation dialog.
@@ -9,7 +10,7 @@ import { NbButton } from '@ng-brutalism/ui';
 @Component({
   selector: 'app-confirm-dialog',
   standalone: true,
-  imports: [CommonModule, NbButton],
+  imports: [CommonModule, NbButton, LucideAngularModule],
   template: `
     <div
       class="fixed inset-0 z-[60] flex items-center justify-center p-4"
@@ -25,7 +26,7 @@ import { NbButton } from '@ng-brutalism/ui';
       <div class="relative z-10 w-full max-w-sm bg-white border-2 border-koko-espresso rounded-2xl shadow-[6px_6px_0px_#1A120B] p-6 animate-in fade-in zoom-in-95 duration-200">
         <!-- Danger Icon -->
         <div class="w-12 h-12 rounded-xl bg-red-50 border-2 border-koko-danger flex items-center justify-center text-2xl mb-4">
-          🗑️
+          <lucide-icon [img]="icons.Trash2" [size]="22" [strokeWidth]="2.5" />
         </div>
 
         <h3 id="confirm-title" class="font-display font-black text-lg text-koko-espresso mb-2">
@@ -69,4 +70,6 @@ export class ConfirmDialogComponent {
 
   readonly confirmed = output<void>();
   readonly cancelled = output<void>();
+
+  protected readonly icons = { Trash2 };
 }

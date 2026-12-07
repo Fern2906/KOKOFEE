@@ -125,7 +125,10 @@
         <!-- Marquee -->
         <nb-marquee duration="28s" [pauseOnHover]="false">
             <nb-marquee-item class="flex items-center gap-8 text-xs font-mono font-bold tracking-widest uppercase">
-                <span>★ Tueste Semanal Garantizado</span>
+                <span class="inline-flex items-center gap-2">
+                    <lucide-icon [img]="icons.Star" [size]="14" [strokeWidth]="3" />
+                    Tueste Semanal Garantizado
+                </span>
                 <span>•</span>
                 <span>100% Granos Arábica de Altura</span>
                 <span>•</span>
@@ -336,7 +339,10 @@
                 </a>
                 <a headerActions routerLink="/admin" nbButton tone="white" size="sm"
                     class="w-full sm:w-auto justify-center">
-                    <span>Ir al Panel Administrativo ⚙</span>
+                    <span class="inline-flex items-center gap-2">
+                        <lucide-icon [img]="icons.Settings" [size]="16" [strokeWidth]="3" />
+                        Ir al Panel Administrativo
+                    </span>
                     <lucide-icon [img]="icons.ArrowRight" [size]="18" [strokeWidth]="3" />
                 </a>
             </app-section-header>

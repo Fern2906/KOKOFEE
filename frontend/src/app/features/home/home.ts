@@ -21,7 +21,7 @@ import {
   Mountain, Sprout, BellRing,
   Package, Heart, Quote,
   FlaskConical, PackageCheck, BookOpen,
-  Star, MessageSquareQuote
+  Star, MessageSquareQuote, Settings
 } from 'lucide-angular';
 import { SectionHeaderComponent } from '../../shared/components/section-header/section-header';
 import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state';
@@ -51,7 +51,7 @@ export class HomePage {
     Mountain, Sprout, BellRing,
     Package, Heart, Quote,
     FlaskConical, PackageCheck, BookOpen,
-    Star, MessageSquareQuote
+    Star, MessageSquareQuote, Settings
   };
 
 

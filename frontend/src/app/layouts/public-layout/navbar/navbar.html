@@ -82,13 +82,6 @@
             <span>Recetas</span>
           </a>
 
-          <a class="nav-link nav-link--mint" routerLink="/" fragment="manifiesto">
-            <span class="nav-link__icon">
-              <lucide-icon [img]="icons.Sprout" [size]="16" [strokeWidth]="3" />
-            </span>
-            <span>Historia</span>
-          </a>
-
           <a class="nav-link nav-link--lavender" routerLink="/" fragment="resenas">
             <span class="nav-link__icon">
               <lucide-icon [img]="icons.Star" [size]="16" [strokeWidth]="3" />
@@ -118,13 +111,35 @@
               </span>
               <span>Dashboard</span>
             </a>
+          } @else if (isRegularUser()) {
+            <a routerLink="/mis-pedidos" routerLinkActive="bg-(--nb-mint)!"
+               class="kk-action kk-login hidden bg-(--nb-mint) sm:inline-flex"
+               aria-label="Ver el estado de mis pedidos">
+              <span class="kk-action__icon">
+                <lucide-icon [img]="icons.Receipt" [size]="18" [strokeWidth]="3" />
+              </span>
+              <span>Mis pedidos</span>
+            </a>
           } @else {
-            <a routerLink="/login" class="kk-action kk-login hidden bg-(--nb-hot) sm:inline-flex">
+            <a routerLink="/login" class="kk-action kk-login hidden bg-(--nb-mint) sm:inline-flex">
               <span class="kk-action__icon">
                 <lucide-icon [img]="icons.User" [size]="18" [strokeWidth]="3" />
               </span>
               <span>Ingresar</span>
             </a>
+          }
+
+          @if (isAuthenticated()) {
+            <button type="button"
+                    (click)="handleLogout()"
+                    class="kk-action hidden bg-(--nb-hot) sm:inline-flex"
+                    title="Cerrar sesión"
+                    aria-label="Cerrar sesión">
+              <span class="kk-action__icon">
+                <lucide-icon [img]="icons.LogOut" [size]="18" [strokeWidth]="3" />
+              </span>
+              <span class="hidden xl:inline">Salir</span>
+            </button>
           }
 
           <button type="button"
@@ -184,9 +199,6 @@
            (click)="closeMobileMenu()">
           <lucide-icon [img]="icons.BookOpen" [size]="18" [strokeWidth]="3" /> Recetas
         </a>
-        <a class="kk-mobile-link" routerLink="/" fragment="manifiesto" (click)="closeMobileMenu()">
-          <lucide-icon [img]="icons.Sprout" [size]="18" [strokeWidth]="3" /> Historia
-        </a>
         <a class="kk-mobile-link" routerLink="/" fragment="resenas" (click)="closeMobileMenu()">
           <lucide-icon [img]="icons.Star" [size]="18" [strokeWidth]="3" /> Comunidad
         </a>
@@ -201,15 +213,21 @@
             <a class="kk-mobile-link justify-center bg-(--nb-hot)" routerLink="/admin" (click)="closeMobileMenu()">
               <lucide-icon [img]="icons.LayoutDashboard" [size]="18" [strokeWidth]="3" /> Dashboard
             </a>
+          } @else if (isRegularUser()) {
+            <a class="kk-mobile-link justify-center bg-(--nb-mint)" routerLink="/mis-pedidos" (click)="closeMobileMenu()">
+              <lucide-icon [img]="icons.Receipt" [size]="18" [strokeWidth]="3" /> Mis pedidos
+            </a>
           } @else {
-            <a class="kk-mobile-link justify-center bg-(--nb-hot)" routerLink="/login" (click)="closeMobileMenu()">
+            <a class="kk-mobile-link col-span-2 justify-center bg-(--nb-hot)" routerLink="/login" (click)="closeMobileMenu()">
               <lucide-icon [img]="icons.User" [size]="18" [strokeWidth]="3" /> Ingresar
             </a>
           }
 
-          <a class="kk-mobile-link justify-center bg-(--nb-paper)" routerLink="/admin" (click)="closeMobileMenu()">
-            <lucide-icon [img]="icons.Settings" [size]="18" [strokeWidth]="3" /> Admin
-          </a>
+          @if (isAuthenticated()) {
+            <button type="button" class="kk-mobile-link justify-center bg-(--nb-hot)" (click)="handleLogout()">
+              <lucide-icon [img]="icons.LogOut" [size]="18" [strokeWidth]="3" /> Salir
+            </button>
+          }
         </div>
       </div>
     }

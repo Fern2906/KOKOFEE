@@ -2,6 +2,7 @@ import { Component, computed, forwardRef, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { NbLabel, NbSelect, NbSelectOption, NbSelectValue } from '@ng-brutalism/ui';
+import { LucideAngularModule, AlertTriangle } from 'lucide-angular';
 
 export interface SelectOption {
   value: NbSelectValue;
@@ -11,7 +12,7 @@ export interface SelectOption {
 @Component({
   selector: 'app-select',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, NbLabel, NbSelect, NbSelectOption],
+  imports: [CommonModule, ReactiveFormsModule, NbLabel, NbSelect, NbSelectOption, LucideAngularModule],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -52,7 +53,7 @@ export interface SelectOption {
         <p [id]="id() + '-error'"
           class="text-xs font-bold text-red-500 flex items-center gap-1 mt-0.5 animate-in fade-in duration-150"
           role="alert">
-          <span>⚠</span>
+          <lucide-icon [img]="icons.AlertTriangle" [size]="14" [strokeWidth]="2.5" />
           <span>{{ errorMessage() }}</span>
         </p>
       } @else if (hint()) {
@@ -76,6 +77,8 @@ export class SelectComponent implements ControlValueAccessor {
 
   protected readonly value = signal<NbSelectValue | null>(null);
   protected readonly disabled = signal<boolean>(false);
+
+  protected readonly icons = { AlertTriangle };
 
   readonly hasError = computed(
     () => this.isInvalid() && this.isTouched()

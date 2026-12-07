@@ -2,7 +2,7 @@ import { Component, computed, forwardRef, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { NbInput, NbLabel, NbInputGroup, NbInputPrefix, NbInputSuffix } from '@ng-brutalism/ui';
-import { LucideAngularModule, Lock, Eye, EyeOff, LucideIconData } from 'lucide-angular';
+import { LucideAngularModule, Lock, Eye, EyeOff, AlertTriangle, LucideIconData } from 'lucide-angular';
 
 @Component({
   selector: 'app-password-input',
@@ -64,7 +64,7 @@ import { LucideAngularModule, Lock, Eye, EyeOff, LucideIconData } from 'lucide-a
 
       @if (hasError()) {
         <p [id]="id() + '-error'" class="text-xs font-bold text-red-500 flex items-center gap-1 mt-0.5 animate-in fade-in duration-150" role="alert">
-          <span>⚠</span>
+          <lucide-icon [img]="icons.AlertTriangle" [size]="14" [strokeWidth]="2.5" />
           <span>{{ errorMessage() }}</span>
         </p>
       }
@@ -83,7 +83,7 @@ export class PasswordInputComponent implements ControlValueAccessor {
   readonly prefix = input<string>('');
   readonly prefixIcon = input<LucideIconData | null>(Lock);
 
-  readonly icons = { Lock, Eye, EyeOff };
+  readonly icons = { Lock, Eye, EyeOff, AlertTriangle };
 
   protected readonly showPassword = signal(false);
   protected readonly value = signal<string>('');

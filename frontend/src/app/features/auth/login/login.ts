@@ -8,7 +8,10 @@ import { PasswordInputComponent } from '../../../shared/components/password-inpu
 import { AuthService } from '../../../core/services/auth.service';
 import { NavbarComponent } from '../../../layouts/public-layout/navbar/navbar';
 import { FooterComponent } from '../../../layouts/public-layout/footer/footer';
-import { LucideAngularModule, Mail, Lock } from 'lucide-angular';
+import {
+  LucideAngularModule,
+  Mail, Lock, AlertTriangle, ArrowRight, Settings, User,
+} from 'lucide-angular';
 
 @Component({
   selector: 'app-login-page',
@@ -27,7 +30,7 @@ import { LucideAngularModule, Mail, Lock } from 'lucide-angular';
   templateUrl: './login.html',
 })
 export class LoginPage {
-  readonly icons = { Mail, Lock };
+  readonly icons = { Mail, Lock, AlertTriangle, ArrowRight, Settings, User };
 
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);

@@ -104,7 +104,10 @@
 
     <div table-footer class="p-3 border-t-2 flex items-center justify-between text-xs font-mono">
       <span>Mostrando últimos {{ orderService.recentOrders().length }} pedidos</span>
-      <a routerLink="/admin/pedidos" class="font-bold hover:underline">Ver listado completo →</a>
+      <a routerLink="/admin/pedidos" class="inline-flex items-center gap-1.5 font-bold hover:underline">
+        Ver listado completo
+        <lucide-icon [img]="icons.ArrowRight" [size]="13" [strokeWidth]="2.5" />
+      </a>
     </div>
   </app-data-table>
 </div>

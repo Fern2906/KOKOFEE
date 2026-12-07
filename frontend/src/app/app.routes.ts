@@ -28,6 +28,11 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./features/cart/cart-page').then((m) => m.CartPageComponent),
   },
+  {
+    path: 'mis-pedidos',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/my-orders/my-orders-page').then((m) => m.MyOrdersPage),
+  },
   // Requiere rol admin
   {
     path: 'admin',

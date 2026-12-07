@@ -26,6 +26,8 @@ export class OrderService {
   readonly error = signal<string | null>(null);
 
   readonly orders = signal<Order[]>([]);
+  readonly myOrders = signal<Order[]>([]);
+  readonly myOrdersLoading = signal(false);
   readonly pendingOrdersCount = computed(() =>
     this.orders().filter((o) => o.status === 'Pendiente').length
   );
@@ -49,6 +51,20 @@ export class OrderService {
       this.error.set(msg);
     } finally {
       this.loading.set(false);
+    }
+  }
+
+  async loadMyOrders(): Promise<void> {
+    this.myOrdersLoading.set(true);
+    this.error.set(null);
+    try {
+      const data = await firstValueFrom(this.http.get<Order[]>(`${this.apiUrl}/mine`));
+      this.myOrders.set(data);
+    } catch (err: any) {
+      const msg = err?.error?.message ?? 'No se pudieron cargar tus pedidos.';
+      this.error.set(msg);
+    } finally {
+      this.myOrdersLoading.set(false);
     }
   }
 

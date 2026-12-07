@@ -22,7 +22,9 @@
         </span>
 
         @if (review().verifiedPurchase) {
-          <span nbBadge tone="success">✓ Verificada</span>
+          <span nbBadge tone="success" class="inline-flex items-center gap-1">
+            <lucide-icon [img]="icons.Check" [size]="12" [strokeWidth]="3" /> Verificada
+          </span>
         }
       </div>
     </div>
