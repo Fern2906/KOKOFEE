@@ -11,14 +11,16 @@ export const authGuard: CanActivateFn = () => {
   return router.createUrlTree(['/login'], { queryParams: { redirect: router.url } });
 };
 
-/** Permite el acceso solo a administradores. Redirige a / si no es admin. */
-export const adminGuard: CanActivateFn = () => {
+/** Permite el acceso solo a administradores. Redirige a /acceso-denegado si no es admin. */
+export const adminGuard: CanActivateFn = (_route, state) => {
   const auth = inject(AuthService);
   const router = inject(Router);
 
   if (!auth.isAuthenticated()) {
-    return router.createUrlTree(['/login']);
+    return router.createUrlTree(['/login'], { queryParams: { redirect: state.url } });
   }
   if (auth.isAdmin()) return true;
-  return router.createUrlTree(['/']);
+  return router.createUrlTree(['/acceso-denegado'], {
+    queryParams: { redirect: state.url },
+  });
 };

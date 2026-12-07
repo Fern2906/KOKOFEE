@@ -33,6 +33,11 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./features/my-orders/my-orders-page').then((m) => m.MyOrdersPage),
   },
+  {
+    path: 'acceso-denegado',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/permission-denied/permission-denied-page').then((m) => m.PermissionDeniedPage),
+  },
   // Requiere rol admin
   {
     path: 'admin',
