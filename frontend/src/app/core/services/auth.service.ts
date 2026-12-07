@@ -1,93 +1,95 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { User } from '../models/user.model';
 
-@Injectable({
-  providedIn: 'root',
-})
+interface AuthResponse {
+  token: string;
+  user: { id: string; email: string; role: 'admin' | 'user' };
+}
+
+const TOKEN_KEY = 'koko_token';
+
+@Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly currentUserSignal = signal<User | null>(null);
+  private readonly http = inject(HttpClient);
+  private readonly apiUrl = `${environment.apiUrl}/auth`;
+
+  private readonly currentUserSignal = signal<User | null>(this.loadUserFromToken());
 
   readonly currentUser = this.currentUserSignal.asReadonly();
   readonly isAuthenticated = computed(() => this.currentUserSignal() !== null);
+  // El backend usa 'admin', el modelo frontend tenía 'admin' | 'customer'
   readonly isAdmin = computed(() => this.currentUserSignal()?.role === 'admin');
 
-  /**
-   * Simulates authentication against registered users
-   */
-  async login(email: string, password: string): Promise<{ success: boolean; error?: string; user?: User }> {
-    // Artificial latency for loading indicator feedback
-    await new Promise((resolve) => setTimeout(resolve, 800));
-
-    const trimmedEmail = email.trim().toLowerCase();
-
-    // Demo admin user
-    if (trimmedEmail === 'admin@kokofee.com') {
-      if (password === 'kokofee2026' || password === 'admin123' || password.length >= 6) {
-        const adminUser: User = {
-          id: 'usr-admin',
-          name: 'Fernando Alarcón',
-          email: 'admin@kokofee.com',
-          role: 'admin',
-          avatarUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=200&auto=format&fit=crop',
-          favoriteOrigin: 'Huila, Colombia',
-        };
-        this.currentUserSignal.set(adminUser);
-        return { success: true, user: adminUser };
-      }
-      return { success: false, error: 'Contraseña incorrecta para la cuenta administrativa.' };
-    }
-
-    // Demo customer user
-    if (trimmedEmail === 'cliente@kokofee.com' || trimmedEmail.includes('@')) {
-      if (password.length >= 6) {
-        const customerUser: User = {
-          id: 'usr-client',
-          name: 'Sofía Valenzuela',
-          email: trimmedEmail,
-          role: 'customer',
-          avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop',
-          favoriteOrigin: 'Yirgacheffe, Etiopía',
-        };
-        this.currentUserSignal.set(customerUser);
-        return { success: true, user: customerUser };
-      }
-      return { success: false, error: 'Credenciales inválidas. Verifica tu correo y contraseña.' };
-    }
-
-    return { success: false, error: 'El correo electrónico no se encuentra registrado en KOKOFEE.' };
+  getToken(): string | null {
+    return localStorage.getItem(TOKEN_KEY);
   }
 
-  /**
-   * Simulates new client registration
-   */
-  async register(email: string, password: string): Promise<{ success: boolean; error?: string; user?: User }> {
-    // Artificial latency for loading feedback
-    await new Promise((resolve) => setTimeout(resolve, 800));
-
-    const trimmedEmail = email.trim().toLowerCase();
-
-    // Prevent duplicate demo emails
-    if (trimmedEmail === 'admin@kokofee.com' || trimmedEmail === 'cliente@kokofee.com') {
-      return {
-        success: false,
-        error: 'Este correo electrónico ya se encuentra registrado. Intenta iniciar sesión con tu cuenta.',
-      };
+  async login(email: string, _password: string): Promise<{ success: boolean; error?: string; user?: User }>;
+  async login(email: string, password: string): Promise<{ success: boolean; error?: string; user?: User }> {
+    try {
+      const res = await firstValueFrom(
+        this.http.post<AuthResponse>(`${this.apiUrl}/login`, { email, password })
+      );
+      this.storeSession(res);
+      return { success: true, user: this.currentUserSignal()! };
+    } catch (err: any) {
+      const msg = err?.error?.message ?? 'Correo o contraseña incorrectos.';
+      return { success: false, error: msg };
     }
+  }
 
-    const newUser: User = {
-      id: 'usr-' + Math.random().toString(36).substring(2, 9),
-      name: trimmedEmail.split('@')[0],
-      email: trimmedEmail,
-      role: 'customer',
-      avatarUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200&auto=format&fit=crop',
-      favoriteOrigin: 'Selección de Bienvenida',
-    };
-
-    this.currentUserSignal.set(newUser);
-    return { success: true, user: newUser };
+  async register(email: string, password: string): Promise<{ success: boolean; error?: string; user?: User }> {
+    try {
+      const res = await firstValueFrom(
+        this.http.post<AuthResponse>(`${this.apiUrl}/register`, { email, password })
+      );
+      this.storeSession(res);
+      return { success: true, user: this.currentUserSignal()! };
+    } catch (err: any) {
+      const msg = err?.error?.message ?? 'No se pudo crear la cuenta.';
+      return { success: false, error: msg };
+    }
   }
 
   logout(): void {
+    localStorage.removeItem(TOKEN_KEY);
     this.currentUserSignal.set(null);
+  }
+
+  private storeSession(res: AuthResponse): void {
+    localStorage.setItem(TOKEN_KEY, res.token);
+    const user: User = {
+      id: res.user.id,
+      name: res.user.email.split('@')[0],
+      email: res.user.email,
+      // El backend devuelve 'admin' | 'user'; mapeamos 'user' → 'customer' para compatibilidad UI
+      role: res.user.role === 'admin' ? 'admin' : 'customer',
+    };
+    this.currentUserSignal.set(user);
+  }
+
+  private loadUserFromToken(): User | null {
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token) return null;
+    try {
+      // Decodificar el payload del JWT (sin verificar firma — eso lo hace el backend)
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      if (payload.exp * 1000 < Date.now()) {
+        localStorage.removeItem(TOKEN_KEY);
+        return null;
+      }
+      return {
+        id: payload.userId,
+        name: payload.userId,
+        email: '',
+        role: payload.role === 'admin' ? 'admin' : 'customer',
+      };
+    } catch {
+      localStorage.removeItem(TOKEN_KEY);
+      return null;
+    }
   }
 }

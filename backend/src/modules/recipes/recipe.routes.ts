@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { requireAdmin } from '../../middleware/auth';
 import {
   createRecipe,
   deleteRecipe,
@@ -9,10 +10,13 @@ import {
 
 const router = Router();
 
+// Lectura: pública
 router.get('/', listRecipes);
 router.get('/:id', getRecipe);
-router.post('/', createRecipe);
-router.patch('/:id', updateRecipe);
-router.delete('/:id', deleteRecipe);
+
+// Escritura: solo admin
+router.post('/', requireAdmin, createRecipe);
+router.patch('/:id', requireAdmin, updateRecipe);
+router.delete('/:id', requireAdmin, deleteRecipe);
 
 export default router;

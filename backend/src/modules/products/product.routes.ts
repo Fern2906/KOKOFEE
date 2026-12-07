@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { requireAdmin } from '../../middleware/auth';
 import {
   createProduct,
   deleteProduct,
@@ -9,10 +10,13 @@ import {
 
 const router = Router();
 
+// Lectura: pública
 router.get('/', listProducts);
 router.get('/:id', getProduct);
-router.post('/', createProduct);
-router.patch('/:id', updateProduct);
-router.delete('/:id', deleteProduct);
+
+// Escritura: solo admin
+router.post('/', requireAdmin, createProduct);
+router.patch('/:id', requireAdmin, updateProduct);
+router.delete('/:id', requireAdmin, deleteProduct);
 
 export default router;

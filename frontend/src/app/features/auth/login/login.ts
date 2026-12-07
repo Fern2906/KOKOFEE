@@ -89,11 +89,11 @@ export class LoginPage {
   fillDemoCredentials(role: 'admin' | 'client'): void {
     if (role === 'admin') {
       this.emailControl.setValue('admin@kokofee.com');
-      this.passwordControl.setValue('kokofee2026');
+      this.passwordControl.setValue('admin1234');
       this.rememberMeControl.setValue(true);
     } else {
       this.emailControl.setValue('cliente@kokofee.com');
-      this.passwordControl.setValue('barista2026');
+      this.passwordControl.setValue('cliente1234');
       this.rememberMeControl.setValue(false);
     }
     this.generalError.set(null);

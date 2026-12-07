@@ -205,19 +205,30 @@
                         </div>
 
                         <button type="button" nbButton tone="black" size="lg" fullWidth (click)="onCheckout()"
+                            [disabled]="isCheckingOut()"
                             class="mt-5 justify-center font-mono text-xs font-black uppercase tracking-wide">
+                            @if (isCheckingOut()) {
+                            <span class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></span>
+                            <span>Procesando...</span>
+                            } @else {
                             <lucide-icon [img]="icons.CreditCard" [size]="18" [strokeWidth]="3" />
                             <span>Finalizar compra</span>
                             <lucide-icon [img]="icons.ArrowRight" [size]="18" [strokeWidth]="3" />
+                            }
                         </button>
 
-                        @if (checkoutNotice()) {
-                        <div nbCallout tone="warning" size="sm" radius="md" class="mt-4">
-                            <p class="font-mono text-[11px] font-black uppercase">Checkout en preparación</p>
+                        @if (orderSuccess()) {
+                        <div nbCallout tone="success" size="sm" radius="md" class="mt-4">
+                            <p class="font-mono text-[11px] font-black uppercase">¡Pedido recibido!</p>
                             <p class="mt-1 text-xs font-medium leading-snug">
-                                Estamos afinando el último detalle del pago seguro. Tu carrito sigue listo para
-                                cuando lo habilitemos.
+                                Tu pedido fue enviado con éxito. Lo estamos preparando para ti.
                             </p>
+                        </div>
+                        }
+                        @if (orderError()) {
+                        <div nbCallout tone="danger" size="sm" radius="md" class="mt-4">
+                            <p class="font-mono text-[11px] font-black uppercase">Error al procesar</p>
+                            <p class="mt-1 text-xs font-medium leading-snug">{{ orderError() }}</p>
                         </div>
                         }
 

@@ -9,6 +9,7 @@ const envSchema = z.object({
     .min(1)
     .default('mongodb://127.0.0.1:27017/kokofee'),
   CORS_ORIGIN: z.string().default('http://localhost:4200'),
+  JWT_SECRET: z.string().min(16).default('kokofee_dev_secret_change_in_prod'),
 });
 
 const parsed = envSchema.safeParse(process.env);

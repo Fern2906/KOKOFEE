@@ -4,6 +4,7 @@ import morgan from 'morgan';
 import { corsOrigins, env } from './config/env';
 import apiRoutes from './routes';
 import { errorHandler, notFound } from './middleware/error-handler';
+import { authenticate } from './middleware/auth';
 
 export function createApp() {
   const app = express();
@@ -34,6 +35,7 @@ export function createApp() {
     });
   });
 
+  app.use(authenticate);
   app.use('/api', apiRoutes);
 
   app.use(notFound);

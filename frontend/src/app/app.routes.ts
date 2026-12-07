@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard, adminGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -14,10 +15,6 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/register/register').then((m) => m.RegisterPage),
   },
   {
-    path: 'carrito',
-    loadComponent: () => import('./features/cart/cart-page').then((m) => m.CartPageComponent),
-  },
-  {
     path: 'productos',
     loadComponent: () => import('./features/products/products-page').then((m) => m.ProductsPageComponent),
   },
@@ -25,12 +22,16 @@ export const routes: Routes = [
     path: 'recetas',
     loadComponent: () => import('./features/recipes/recipes-page').then((m) => m.RecipesPageComponent),
   },
+  // Requiere sesión activa
   {
-    path: 'register',
-    redirectTo: 'registro',
+    path: 'carrito',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/cart/cart-page').then((m) => m.CartPageComponent),
   },
+  // Requiere rol admin
   {
     path: 'admin',
+    canActivate: [adminGuard],
     loadComponent: () => import('./layouts/admin-layout/admin-layout').then((m) => m.AdminLayoutComponent),
     children: [
       {
@@ -50,6 +51,10 @@ export const routes: Routes = [
         loadComponent: () => import('./features/admin/recipes/recipes-page').then((m) => m.RecipesAdminPage),
       },
     ],
+  },
+  {
+    path: 'register',
+    redirectTo: 'registro',
   },
   {
     path: '**',
